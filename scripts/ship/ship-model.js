@@ -78,6 +78,8 @@ export class ShipModel extends BaseDataActor {
       // The crew plays the ship as an additional PC, so it sits with the
       // characters in the combat tracker and spotlight queue.
       isNPC: false,
+      // BaseDataActor is not a valid target for actions by default; DhCreature is.
+      targetable: true,
       hasResistances: true,
       hasInventory: false,
       usesSize: false

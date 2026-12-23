@@ -18,7 +18,7 @@
  * @module ship/ship-actions
  */
 
-import { MODULE_ID, SHIP_MODULE_TYPE, SHIP_CARD_TYPE, SPHERE_LABELS, DIALOG_CLASSES } from "../constants.js";
+import { MODULE_ID, SYSTEM_ID, SHIP_MODULE_TYPE, SHIP_CARD_TYPE, SPHERE_LABELS, DIALOG_CLASSES } from "../constants.js";
 import { sphereOf, isCardLocation, shipCostLabel } from "../helpers.js";
 
 const { DialogV2 } = foundry.applications.api;
@@ -92,12 +92,13 @@ export async function useShipAction(ship, item, index, event) {
   if (hopeNeeded > hope.value) return warn(`${ship.name} has ${hope.value} Hope and this needs ${hopeNeeded}.`);
   if (action.costs.armor > armor.max - armor.value) return warn(`${ship.name} has no Armor Slot left to mark.`);
 
+  const targets = Array.from(game.user.targets).filter(token => token.actor?.metadata.targetable);
+  // A fixed Difficulty is what the roll is made against, whatever is targeted.
+  const rollTargets = action.difficulty === null ? targets : [];
+
   const deltas = { hope: -(experiences.length + Number(borrowed)) };
   let result = null;
   if (rolls) {
-    const targets = action.difficulty === null
-      ? Array.from(game.user.targets, token => game.system.api.fields.ActionFields.TargetField.formatTarget(token))
-      : [];
     // The module's printed ATK adds to the rolls that deal its damage.
     const stats = item.type === SHIP_MODULE_TYPE ? item.system.stats : null;
     const attackBonus = action.damage && stats?.bonus ? [{ label: "ATK", value: stats.bonus }] : [];
@@ -115,7 +116,7 @@ export async function useShipAction(ship, item, index, event) {
         advantage: action.spheres.has(sphere) ? 0 : -1,
         baseModifiers: [...attackBonus, ...experiences.map(({ name, value }) => ({ label: name, value }))]
       },
-      ...(targets.length ? { hasTarget: true, targets } : {})
+      ...(rollTargets.length ? { hasTarget: true, targets: rollTargets } : {})
     }, { actor: crew });
     // `diceRoll` spends the context's resources on the roller since Daggerheart
     // 2.13. A map with no actor collects them instead (its `updateResources()`
@@ -125,7 +126,19 @@ export async function useShipAction(ship, item, index, event) {
     // could undo the first; it would also skip payShip's Stress overflow.
     // `skips.resources` is no way out either: it also stops the Hope/Fear queue.
     context.resourceUpdates = new context.resourceUpdates.constructor(null);
-    result = await crew.diceRoll(context);
+    // Since Daggerheart 2.14 only the roll dialog adds the trait, the modifiers
+    // and the disadvantage to the formula, so a modifier key that skips it would
+    // roll the bare dice. `constructFormula` starts from empty terms, so calling
+    // it again would be harmless.
+    const hook = `${SYSTEM_ID}.postRollConfiguration`;
+    const hookId = Hooks.on(hook, (roll, config) => {
+      if (config === context && config.dialog.configure === false) roll.constructFormula(config);
+    });
+    try {
+      result = await crew.diceRoll(context);
+    } finally {
+      Hooks.off(hook, hookId);
+    }
     if (!result) return;
 
     // Hope, the crit's cleared Stress and Fear from the system's Hope/Fear
@@ -135,10 +148,10 @@ export async function useShipAction(ship, item, index, event) {
     for (const { key, value } of result.resourceUpdates.values()) add(deltas, key, value ?? 0);
   }
 
-  // `D20Roll.buildEvaluate` records the outcome on the config's `roll`, not the
-  // roll itself: false on a miss or a failure, undefined when there was nothing
-  // to judge by. (Daggerheart 2.12.8 dropped the `successConsumed` copy.)
-  const succeeded = !result || result.roll?.success !== false;
+  // Without targets the system judges by the fixed Difficulty, and leaves
+  // `success` undefined when there is nothing to judge by.
+  const hits = result && rollTargets.length ? hitTargets(result.evaluated, rollTargets) : targets;
+  const succeeded = !result || (rollTargets.length ? hits.length > 0 : result.roll.success !== false);
   // The evaluated DualityRoll: `withFear` is false on a critical, which counts
   // as a success with Hope.
   const withHope = !result || !result.evaluated?.withFear;
@@ -164,7 +177,20 @@ export async function useShipAction(ship, item, index, event) {
     ]);
   }
 
-  if (action.damage && succeeded) await rollShipDamage(item, action, event);
+  if (action.damage && succeeded) await rollShipDamage(item, action, event, hits);
+}
+
+/**
+ * The targets a roll hits. The outcome on the config's `roll` can't be used
+ * against targets: `D20Roll.build` in Daggerheart 2.14 looks for `difficulty`
+ * and `evasion` on the Token instead of its actor, so `success` is false unless
+ * the roll is critical.
+ * @param {Roll} roll - the evaluated crew roll
+ * @param {Token[]} targets
+ * @returns {Token[]}
+ */
+function hitTargets(roll, targets) {
+  return targets.filter(({ actor }) => roll.isCritical || roll.total >= (actor.system.difficulty || actor.system.evasion));
 }
 
 /**
@@ -240,10 +266,13 @@ async function payShip(ship, deltas) {
 /**
  * The system's standalone damage card, built like its @Damage enricher builds
  * one and spoken by the ship: the GM applies it to the targets from the card.
+ * @param {Item} item
+ * @param {object} action
+ * @param {Event} [event]
+ * @param {Token[]} targets - the tokens the crew roll hit
  * @returns {Promise<void>}
  */
-async function rollShipDamage(item, action, event) {
-  const { TargetField } = game.system.api.fields.ActionFields;
+async function rollShipDamage(item, action, event, targets) {
   const { MoveContext } = game.system.api.data.actions;
   // With no system action the context has no roll of its own: the crew roll
   // already decided the hit, so the card applies to every target. The ship and
@@ -253,7 +282,7 @@ async function rollShipDamage(item, action, event) {
     event,
     title: `${item.name}: ${action.name}`,
     hasTarget: true,
-    targets: Array.from(game.user.targets, token => TargetField.formatTarget(token)),
+    targets,
     // Ship damage is kinetic, which TNU maps onto the system's physical type.
     damageFormula: {
       formula: action.damage,
