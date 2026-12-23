@@ -102,16 +102,6 @@ export class ShipModel extends BaseDataActor {
         severe: new NumberField({ required: true, nullable: false, initial: 18, integer: true })
       }),
       resources: new SchemaField({ hitPoints: track(14), stress: track(8), hope: track(5), armor: track(4) }),
-      // Read by the attack damage path; missing, every hit becomes NaN and marks 1 HP.
-      // BaseDataActor declares no `rules`: the system spreads `commonActorRules()`
-      // into the character and adversary schemas only.
-      rules: new SchemaField({
-        attack: new SchemaField({
-          damage: new SchemaField({
-            hpDamageTakenMultiplier: new NumberField({ required: true, nullable: false, initial: 1 })
-          })
-        })
-      }),
       experiences: new ArrayField(new SchemaField({
         name: new StringField({ required: true, blank: true }),
         value: new NumberField({ required: true, nullable: false, initial: 2, integer: true })
