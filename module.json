@@ -22,7 +22,7 @@
       {
         "id": "daggerheart-distances",
         "type": "module",
-        "manifest": "https://raw.githubusercontent.com/brunocalado/daggerheart-distances/main/module.json"
+        "manifest": "https://github.com/brunocalado/daggerheart-distances/releases/latest/download/module.json"
       }
     ]
   },
