@@ -24,7 +24,8 @@ const TEMPLATES = `modules/${MODULE_ID}/templates/ship`;
 
 class ShipItemSheet extends HandlebarsApplicationMixin(foundry.applications.sheets.ItemSheetV2) {
   static DEFAULT_OPTIONS = {
-    classes: ["daggerheart", "sheet", "dh-style", "item", MODULE_ID, "ship-item-sheet"],
+    // Always dark, like the ship sheet.
+    classes: ["daggerheart", "sheet", "dh-style", "item", "themed", "theme-dark", MODULE_ID, "ship-item-sheet"],
     position: { width: 560, height: 640 },
     window: { resizable: true },
     form: { submitOnChange: true }

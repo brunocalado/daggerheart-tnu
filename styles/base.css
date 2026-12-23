@@ -13,9 +13,9 @@
  * fonts are available; only the Sphere accents are the module's own.
  */
 .daggerheart-tnu {
-  --daggerheart-tnu-mind: light-dark(#2f5f9e, #6d9fe0);
-  --daggerheart-tnu-heart: light-dark(#a43a66, #e06a96);
-  --daggerheart-tnu-fist: light-dark(#a86413, #e8a046);
+  --daggerheart-tnu-mind: #6d9fe0;
+  --daggerheart-tnu-heart: #e06a96;
+  --daggerheart-tnu-fist: #e8a046;
 
   /* Sphere accent pill: Mind, Heart or Fist. */
   .sphere-tag {

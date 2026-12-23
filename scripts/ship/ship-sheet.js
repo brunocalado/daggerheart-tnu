@@ -47,7 +47,9 @@ export class ShipSheet extends HandlebarsApplicationMixin(foundry.applications.s
     // The system keys its whole look to `daggerheart sheet dh-style actor`:
     // frame, fonts, inputs, buttons, pips and tab navigation come from its
     // stylesheet. MODULE_ID and `ship-sheet` scope the module's own rules.
-    classes: ["daggerheart", "sheet", "dh-style", "actor", MODULE_ID, "ship-sheet"],
+    // The sheet has no light version: core leaves an application that is
+    // already `themed` alone, so it stays dark whatever theme the user has.
+    classes: ["daggerheart", "sheet", "dh-style", "actor", "themed", "theme-dark", MODULE_ID, "ship-sheet"],
     position: { width: 820, height: 740 },
     window: { resizable: true },
     form: { submitOnChange: true },

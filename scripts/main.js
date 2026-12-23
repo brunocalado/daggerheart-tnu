@@ -182,12 +182,14 @@ function registerShipSheets() {
     [SHIP_ACTIONS_PARTIAL]: `modules/${MODULE_ID}/templates/ship/actions.hbs`
   });
   const { DocumentSheetConfig } = foundry.applications.apps;
+  // `themes: null`: the sheets are always dark, so the sheet configuration
+  // offers no theme for them.
   DocumentSheetConfig.registerSheet(foundry.documents.Actor, MODULE_ID, ShipSheet,
-    { types: [SHIP_TYPE], makeDefault: true, label: "TNU Ship" });
+    { types: [SHIP_TYPE], themes: null, makeDefault: true, label: "TNU Ship" });
   DocumentSheetConfig.registerSheet(foundry.documents.Item, MODULE_ID, ShipModuleSheet,
-    { types: [SHIP_MODULE_TYPE], makeDefault: true, label: "TNU Ship Module" });
+    { types: [SHIP_MODULE_TYPE], themes: null, makeDefault: true, label: "TNU Ship Module" });
   DocumentSheetConfig.registerSheet(foundry.documents.Item, MODULE_ID, ShipCardSheet,
-    { types: [SHIP_CARD_TYPE], makeDefault: true, label: "TNU Ship Card" });
+    { types: [SHIP_CARD_TYPE], themes: null, makeDefault: true, label: "TNU Ship Card" });
 }
 
 /**

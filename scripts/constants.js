@@ -118,10 +118,11 @@ export const TNU_SOURCES = Object.freeze([
 
 /**
  * Classes for the module's DialogV2 prompts: the system styles any DialogV2
- * carrying them like its own dialogs.
+ * carrying them like its own dialogs. The module's windows have no light
+ * version, so `themed theme-dark` keeps them dark whatever theme the user has.
  * @type {ReadonlyArray<string>}
  */
-export const DIALOG_CLASSES = Object.freeze(["daggerheart", "dialog", "dh-style", MODULE_ID]);
+export const DIALOG_CLASSES = Object.freeze(["daggerheart", "dialog", "dh-style", "themed", "theme-dark", MODULE_ID]);
 
 /**
  * Ship Spheres and the Power Traits that place a crew member in each.
