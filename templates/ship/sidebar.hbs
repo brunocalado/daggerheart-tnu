@@ -9,7 +9,7 @@
     <div class="resources-section">
       {{#each tracks}}
         {{#if @root.useResourcePips}}
-          <div class="slot-value">
+          <div class="slot-section">
             <div class="slot-bar">
               {{#each pips}}
                 <span class="slot {{#if filled}}filled{{/if}}" data-action="setTrack" data-track="{{../key}}" data-value="{{value}}"></span>
@@ -21,7 +21,7 @@
             </div>
           </div>
         {{else}}
-          <div class="status-bar">
+          <div class="status-section">
             <div class="status-value">
               <progress class="progress-bar {{#if (eq key 'stress')}}stress-color{{/if}}" max="{{max}}" value="{{value}}"></progress>
               <input class="bar-input" name="system.resources.{{key}}.value" type="number" min="0" max="{{max}}" value="{{value}}">
@@ -34,7 +34,7 @@
       {{/each}}
     </div>
 
-    <div class="status-section">
+    <div class="stat-row">
       <div class="status-number">
         <div class="status-value">
           <input type="number" name="system.evasion" value="{{system.evasion}}" step="1">
