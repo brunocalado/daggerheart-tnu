@@ -25,7 +25,13 @@
     "gmNotes": "Gain and lose Momentum by hand on the sheet; the bonus to damage thresholds and damage rolls follows the current value.",
     "granter": null,
     "featureForm": "passive",
-    "actorResources": []
+    "actorResources": [],
+    "variables": [
+      {
+        "key": "momentum",
+        "initialValue": "@item.resource.value"
+      }
+    ]
   },
   "effects": [
     {

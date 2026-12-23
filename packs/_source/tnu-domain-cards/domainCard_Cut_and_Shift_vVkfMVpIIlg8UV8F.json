@@ -12,59 +12,6 @@
     "type": "skill",
     "resource": null,
     "actions": {
-      "jFGN3XZBm9C2LjgX": {
-        "type": "damage",
-        "systemPath": "actions",
-        "description": "",
-        "chatDisplay": true,
-        "actionType": "action",
-        "cost": [],
-        "uses": {
-          "value": null,
-          "max": "",
-          "recovery": null,
-          "consumeOnSuccess": false
-        },
-        "target": {
-          "type": "any",
-          "amount": null
-        },
-        "name": "Success with Hope: +d6",
-        "range": "",
-        "baseAction": false,
-        "originItem": {
-          "type": "itemCollection"
-        },
-        "triggers": [],
-        "areas": [],
-        "damage": {
-          "main": {
-            "resultBased": false,
-            "value": {
-              "custom": {
-                "enabled": false,
-                "formula": ""
-              },
-              "multiplier": "flat",
-              "dice": "d6",
-              "bonus": null,
-              "flatMultiplier": 1
-            },
-            "applyTo": "hitPoints",
-            "type": [],
-            "base": false,
-            "valueAlt": null,
-            "includeBase": false,
-            "direct": false,
-            "fullRestore": false,
-            "itemId": null
-          },
-          "resources": {}
-        },
-        "effects": [],
-        "_id": "jFGN3XZBm9C2LjgX",
-        "img": "icons/magic/movement/acceleration-speed-tech-blue.webp"
-      },
       "r9OhnYap0a7oFx0s": {
         "type": "effect",
         "systemPath": "actions",
@@ -114,7 +61,7 @@
       "page": null,
       "artist": ""
     },
-    "gmNotes": "The attack itself is made with the primary weapon; the +d6 is rolled as extra damage.",
+    "gmNotes": "The attack itself is made with the primary weapon; on a success with Hope, select this card's bonus in the damage dialog.",
     "inVault": false,
     "vaultActive": false,
     "loadoutIgnore": false,
@@ -159,6 +106,56 @@
       "showIcon": 1,
       "folder": null,
       "_key": "!items.effects!vVkfMVpIIlg8UV8F.mJgEPq8bdEloCHof"
+    },
+    {
+      "name": "Cut and Shift",
+      "img": "icons/magic/movement/acceleration-speed-tech-blue.webp",
+      "transfer": true,
+      "_id": "fT5x9a3lqOQIMrNo",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "type": "bonus",
+            "phase": "initial",
+            "priority": 20,
+            "affects": "damage",
+            "damageType": null,
+            "value": {
+              "multiplier": "flat",
+              "flatMultiplier": "1",
+              "dice": "d6",
+              "bonus": "0"
+            }
+          }
+        ],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": true,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>On a success with Hope, add a d6 to the damage roll.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!vVkfMVpIIlg8UV8F.fT5x9a3lqOQIMrNo"
     }
   ],
   "sort": 0,

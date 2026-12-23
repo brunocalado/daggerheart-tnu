@@ -30,9 +30,14 @@
           "recovery": null,
           "consumeOnSuccess": false
         },
-        "effects": [],
+        "effects": [
+          {
+            "_id": "J31Qxa931IDBQwSb",
+            "onSave": false
+          }
+        ],
         "target": {
-          "type": "any",
+          "type": "self",
           "amount": null
         },
         "name": "Use",
@@ -52,9 +57,65 @@
       "page": null,
       "artist": ""
     },
-    "gmNotes": "Expendable roll 24 (Tier 2)."
+    "gmNotes": "Expendable roll 24 (Tier 2). The bonus is offered on every kinetic damage roll: unselect it for other weapons, and remove the effect after that damage roll."
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Advanced Neuro-Toxin",
+      "img": "icons/consumables/potions/bottle-round-corked-green.webp",
+      "transfer": false,
+      "_id": "J31Qxa931IDBQwSb",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "type": "bonus",
+            "phase": "initial",
+            "priority": 20,
+            "affects": "damage",
+            "damageType": null,
+            "value": {
+              "multiplier": "flat",
+              "flatMultiplier": "2",
+              "dice": "d6",
+              "bonus": "0"
+            }
+          }
+        ],
+        "duration": {
+          "description": "Until your next damage roll with that weapon"
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": [
+          {
+            "type": "damageType",
+            "damageType": "physical"
+          }
+        ]
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Adds 2d6 to your next damage roll with the coated weapon.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!pfUjhAxgThZvCKaY.J31Qxa931IDBQwSb"
+    }
+  ],
   "folder": null,
   "sort": 2300000,
   "flags": {},

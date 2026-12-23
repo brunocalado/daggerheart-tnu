@@ -30,9 +30,14 @@
           "recovery": null,
           "consumeOnSuccess": false
         },
-        "effects": [],
+        "effects": [
+          {
+            "_id": "QeEHGd337QDRvwTi",
+            "onSave": false
+          }
+        ],
         "target": {
-          "type": "any",
+          "type": "self",
           "amount": null
         },
         "name": "Use",
@@ -52,9 +57,65 @@
       "page": null,
       "artist": ""
     },
-    "gmNotes": "Expendable roll 05 (Tier 1)."
+    "gmNotes": "Expendable roll 05 (Tier 1). The bonus is offered on every energy damage roll: unselect it for other weapons, and remove the effect after three damage rolls."
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Plasma-Surge Cell",
+      "img": "icons/weapons/ammunition/ammo-magazine-clip-energy.webp",
+      "transfer": false,
+      "_id": "QeEHGd337QDRvwTi",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "type": "bonus",
+            "phase": "initial",
+            "priority": 20,
+            "affects": "damage",
+            "damageType": null,
+            "value": {
+              "multiplier": "flat",
+              "flatMultiplier": "0",
+              "dice": "d6",
+              "bonus": "1"
+            }
+          }
+        ],
+        "duration": {
+          "description": "Until your next three damage rolls with that weapon"
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": [
+          {
+            "type": "damageType",
+            "damageType": "magical"
+          }
+        ]
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Adds +1 to your next three damage rolls with the chosen energy weapon.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!BB71nYflqoee3Bat.QeEHGd337QDRvwTi"
+    }
+  ],
   "folder": null,
   "sort": 400000,
   "flags": {},

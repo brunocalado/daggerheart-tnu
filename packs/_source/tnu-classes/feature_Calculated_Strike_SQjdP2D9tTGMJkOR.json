@@ -13,12 +13,63 @@
       "page": null,
       "artist": ""
     },
-    "gmNotes": "Add [tier]d4 to the damage roll by hand: the system has no damage bonus that applies only to attacks made with advantage.",
+    "gmNotes": "When the attack was made with advantage, select this bonus in the damage dialog.",
     "granter": null,
     "featureForm": "passive",
     "actorResources": []
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Calculated Strike",
+      "img": "icons/skills/ranged/target-bullseye-arrow-blue.webp",
+      "transfer": true,
+      "_id": "rivaoYfQFonqptKi",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "type": "bonus",
+            "phase": "initial",
+            "priority": 20,
+            "affects": "damage",
+            "damageType": null,
+            "value": {
+              "multiplier": "tier",
+              "flatMultiplier": "0",
+              "dice": "d4",
+              "bonus": "0"
+            }
+          }
+        ],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": true,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>On an attack made with advantage, add a number of d4s equal to your tier to the damage roll.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!SQjdP2D9tTGMJkOR.rivaoYfQFonqptKi"
+    }
+  ],
   "sort": 0,
   "flags": {},
   "_key": "!items!SQjdP2D9tTGMJkOR"

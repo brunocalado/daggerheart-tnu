@@ -13,7 +13,7 @@
     "resource": null,
     "actions": {
       "zWU5yzrpysC2blme": {
-        "type": "damage",
+        "type": "effect",
         "systemPath": "actions",
         "description": "",
         "chatDisplay": true,
@@ -35,10 +35,10 @@
           "consumeOnSuccess": false
         },
         "target": {
-          "type": "any",
+          "type": "self",
           "amount": null
         },
-        "name": "Add Your Level",
+        "name": "Mark Stress",
         "range": "",
         "baseAction": false,
         "originItem": {
@@ -46,30 +46,6 @@
         },
         "triggers": [],
         "areas": [],
-        "damage": {
-          "main": {
-            "resultBased": false,
-            "value": {
-              "custom": {
-                "enabled": true,
-                "formula": "@level"
-              },
-              "multiplier": "prof",
-              "dice": "d6",
-              "bonus": null,
-              "flatMultiplier": 1
-            },
-            "applyTo": "hitPoints",
-            "type": [],
-            "base": false,
-            "valueAlt": null,
-            "includeBase": false,
-            "direct": false,
-            "fullRestore": false,
-            "itemId": null
-          },
-          "resources": {}
-        },
         "effects": [],
         "_id": "zWU5yzrpysC2blme",
         "img": "icons/skills/melee/strike-sword-slashing-red.webp"
@@ -80,13 +56,64 @@
       "page": null,
       "artist": ""
     },
-    "gmNotes": "Ignoring a primary weapon's burden is done by hand.",
+    "gmNotes": "Ignoring a primary weapon's burden is done by hand. Mark the Stress with this card's action, then select the bonus in the damage dialog.",
     "inVault": false,
     "vaultActive": false,
     "loadoutIgnore": false,
     "domainTouched": null
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Weaponmaster",
+      "img": "icons/skills/melee/strike-sword-slashing-red.webp",
+      "transfer": true,
+      "_id": "OxMFqaJES49EZShc",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "type": "bonus",
+            "phase": "initial",
+            "priority": 20,
+            "affects": "damage",
+            "damageType": null,
+            "value": {
+              "multiplier": "flat",
+              "flatMultiplier": "0",
+              "dice": "d6",
+              "bonus": "@system.levelData.level.current"
+            }
+          }
+        ],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": true,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Add your level to the damage roll.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!umXBI7fvPFOzknwl.OxMFqaJES49EZShc"
+    }
+  ],
   "sort": 0,
   "flags": {},
   "_key": "!items!umXBI7fvPFOzknwl"

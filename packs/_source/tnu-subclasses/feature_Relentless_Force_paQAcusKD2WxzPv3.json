@@ -13,12 +13,71 @@
       "page": null,
       "artist": ""
     },
-    "gmNotes": "Momentum's effect adds the bonus once; add the second time by hand. An effect on this feature can't read the Momentum value, which lives on another item.",
+    "gmNotes": "",
     "granter": null,
     "featureForm": "passive",
     "actorResources": []
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Relentless Force",
+      "img": "icons/magic/earth/strike-fist-stone.webp",
+      "transfer": true,
+      "_id": "OpNutVfSfW37PBMd",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.damageThresholds.major",
+            "type": "add",
+            "value": "@system.rules.variables.momentum",
+            "priority": null,
+            "phase": "initial"
+          },
+          {
+            "key": "system.damageThresholds.severe",
+            "type": "add",
+            "value": "@system.rules.variables.momentum",
+            "priority": null,
+            "phase": "initial"
+          },
+          {
+            "key": "system.bonuses.damage.bonus",
+            "type": "add",
+            "value": "@system.rules.variables.momentum",
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Momentum's bonus to damage thresholds and damage rolls, a second time.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!paQAcusKD2WxzPv3.OpNutVfSfW37PBMd"
+    }
+  ],
   "sort": 0,
   "flags": {},
   "_key": "!items!paQAcusKD2WxzPv3"

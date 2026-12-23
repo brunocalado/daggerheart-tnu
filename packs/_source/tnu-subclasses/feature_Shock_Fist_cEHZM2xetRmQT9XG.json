@@ -48,7 +48,7 @@
       "page": null,
       "artist": ""
     },
-    "gmNotes": "Remove the effect when the module deactivates. Modules are separate features: the system can only charge a cost to the resource on the same item, so spend the Charge from the Energy Core by hand when you activate a module.",
+    "gmNotes": "Against a target beyond Melee range, unselect the d4 in the damage dialog. Remove the effect when the module deactivates. Modules are separate features: the system can only charge a cost to the resource on the same item, so spend the Charge from the Energy Core by hand when you activate a module.",
     "granter": null,
     "featureForm": "action",
     "actorResources": []
@@ -61,7 +61,21 @@
       "_id": "sKI5ccO8Qw448kS6",
       "type": "base",
       "system": {
-        "changes": [],
+        "changes": [
+          {
+            "type": "bonus",
+            "phase": "initial",
+            "priority": 20,
+            "affects": "damage",
+            "damageType": null,
+            "value": {
+              "multiplier": "flat",
+              "flatMultiplier": "1",
+              "dice": "d4",
+              "bonus": "0"
+            }
+          }
+        ],
         "duration": {
           "description": ""
         },

@@ -7,18 +7,108 @@
   "system": {
     "description": "<p>When you succeed on an attack with advantage or while Shrouded, <strong>spend a Hope</strong> to add a number of d6s equal to your Tier to your damage roll.</p>",
     "resource": null,
-    "actions": {},
+    "actions": {
+      "lhH2Olb33y5gInei": {
+        "type": "effect",
+        "_id": "lhH2Olb33y5gInei",
+        "systemPath": "actions",
+        "description": "",
+        "chatDisplay": true,
+        "actionType": "action",
+        "cost": [
+          {
+            "scalable": false,
+            "key": "hope",
+            "value": 1,
+            "step": null,
+            "itemId": null,
+            "consumeOnSuccess": false
+          }
+        ],
+        "uses": {
+          "value": null,
+          "max": "",
+          "recovery": null,
+          "consumeOnSuccess": false
+        },
+        "target": {
+          "type": "self",
+          "amount": null
+        },
+        "name": "Spend Hope",
+        "img": "icons/magic/death/undead-ghost-strike-white.webp",
+        "range": "",
+        "baseAction": false,
+        "originItem": {
+          "type": "itemCollection"
+        },
+        "triggers": [],
+        "areas": [],
+        "effects": []
+      }
+    },
     "attribution": {
       "source": "The New Unknown Playtest v2.0 Mind",
       "page": null,
       "artist": ""
     },
-    "gmNotes": "Add the Tier d6s to the damage roll by hand.",
+    "gmNotes": "Spend the Hope with this feature's action, then select the bonus in the damage dialog.",
     "granter": null,
     "featureForm": "passive",
     "actorResources": []
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Ghost Strike",
+      "img": "icons/magic/death/undead-ghost-strike-white.webp",
+      "transfer": true,
+      "_id": "BUNj1LhSXkbVopgi",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "type": "bonus",
+            "phase": "initial",
+            "priority": 20,
+            "affects": "damage",
+            "damageType": null,
+            "value": {
+              "multiplier": "tier",
+              "flatMultiplier": "0",
+              "dice": "d6",
+              "bonus": "0"
+            }
+          }
+        ],
+        "duration": {
+          "description": ""
+        },
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": [],
+        "conditionals": []
+      },
+      "disabled": true,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Add a number of d6s equal to your tier to the damage roll.</p>",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null,
+      "_key": "!items.effects!PzhtMY1ShG9xHoMp.BUNj1LhSXkbVopgi"
+    }
+  ],
   "sort": 0,
   "flags": {},
   "_key": "!items!PzhtMY1ShG9xHoMp"
