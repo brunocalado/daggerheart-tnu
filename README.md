@@ -108,7 +108,8 @@ A Ship actor type with its own sheet, played jointly by the crew:
 - The GM gets a "beyond repair" card when every Hit Point is marked or every
   module is down.
 
-The **Ships** journal has the rules and explains how the sheet runs them.
+The **Ships** journal has the rules and explains how the sheet runs them. The ship
+sheet and its windows are always dark, whatever theme Foundry uses.
 
 ![Ship sheet: modules, crew and features](docs/images/ship-sheet.webp)
 
