@@ -71,9 +71,9 @@ export const TNU_CONDITIONS = [
     description: "When a creature is Distracted, they have -2 penalty to their Difficulty or Evasion. (Automated for Evasion only: lower an adversary's Difficulty by hand.)",
     system: {
       // Evasion only. An add change on a path the actor lacks is not skipped —
-      // it creates the property — and roll targets resolve `difficulty ?? evasion`,
-      // so a `system.difficulty` change would give a Distracted character a
-      // Difficulty of -2 and make every attack against them hit. Conditionals
+      // it creates the property — and roll targets read a Difficulty before an
+      // Evasion, so a `system.difficulty` change would give a Distracted character
+      // a Difficulty of -2 and make every attack against them hit. Conditionals
       // gate the whole effect, not one change, so the two can't share a status.
       changes: [add("system.evasion", "-2")]
     }

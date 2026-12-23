@@ -94,8 +94,8 @@ export class ShipModel extends BaseDataActor {
       hull: new StringField({ required: true, blank: true }),
       level: new NumberField({ required: true, nullable: false, initial: 1, min: 1, max: 10, integer: true }),
       proficiency: new NumberField({ required: true, nullable: false, initial: 1, integer: true, min: 0 }),
-      // No `difficulty`: roll targets resolve `difficulty ?? evasion`, and the
-      // ship is hit against its Evasion.
+      // No `difficulty`: roll targets read it before `evasion`, and the ship is
+      // hit against its Evasion.
       evasion: new NumberField({ required: true, nullable: false, initial: 10, integer: true }),
       damageThresholds: new SchemaField({
         major: new NumberField({ required: true, nullable: false, initial: 9, integer: true }),
