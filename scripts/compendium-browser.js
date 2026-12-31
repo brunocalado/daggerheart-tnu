@@ -6,13 +6,13 @@
  * it under the terms of the GNU General Public License version 3.
  */
 /**
- * Hides the Daggerheart SRD from the system's Compendium Browser.
+ * Hides the Daggerheart SRD from the system's Compendium Browser and character
+ * creator.
  *
- * The character creator has no item lists of its own: its ancestry, community,
- * class, subclass, domain and equipment buttons open the Compendium Browser,
- * which drops every entry the `CompendiumBrowserSettings` world setting
- * excludes. TNU ships its own pack for each of those, so excluding the system's
- * packs leaves only TNU (and world/other module) content to pick from.
+ * The character creator lists the content of every Item pack. Like the
+ * Compendium Browser, it drops every entry the `CompendiumBrowserSettings` world
+ * setting excludes. TNU ships its own pack for each of those, so excluding the
+ * system's packs leaves only TNU (and world/other module) content to pick from.
  *
  * @module compendium-browser
  */

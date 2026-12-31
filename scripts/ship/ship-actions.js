@@ -118,12 +118,12 @@ export async function useShipAction(ship, item, index, event) {
       },
       ...(rollTargets.length ? { hasTarget: true, targets: rollTargets } : {})
     }, { actor: crew });
-    // `diceRoll` spends the context's resources on the roller since Daggerheart
-    // 2.13. A map with no actor collects them instead (its `updateResources()`
-    // does nothing), so the ship pays them in payShip's single modifyResource
-    // call. Pointing the map at the ship would write the ship twice in a row,
-    // and modifyResource resolves before its update lands, so the second write
-    // could undo the first; it would also skip payShip's Stress overflow.
+    // `diceRoll` spends the context's resources on the roller. A map with no
+    // actor collects them instead (its `updateResources()` does nothing), so the
+    // ship pays them in payShip's single modifyResource call. Pointing the map
+    // at the ship would write the ship twice in a row, and modifyResource
+    // resolves before its update lands, so the second write could undo the
+    // first; it would also skip payShip's Stress overflow.
     // `skips.resources` is no way out either: it also stops the Hope/Fear queue.
     context.resourceUpdates = new context.resourceUpdates.constructor(null);
     // Since Daggerheart 2.14 only the roll dialog adds the trait, the modifiers
@@ -145,12 +145,20 @@ export async function useShipAction(ship, item, index, event) {
     // automation, plus the Hope of the crew member's own Experiences picked in
     // the roll dialog, already signed. Fear is not a ship resource:
     // modifyResource sends it to the GM's tracker whatever actor it is called on.
-    for (const { key, value } of result.resourceUpdates.values()) add(deltas, key, value ?? 0);
+    // An effect picked in the dialog can also cost something only the crew
+    // member has (an item's uses, a tag, a homebrew resource): they pay that.
+    const crewCosts = [];
+    for (const update of result.resourceUpdates.values()) {
+      const { key, value, itemId, isTag } = update;
+      if (itemId || isTag || (key !== "fear" && !(key in ship.system.resources))) crewCosts.push(update);
+      else add(deltas, key, value ?? 0);
+    }
+    await crew.modifyResource(crewCosts);
   }
 
   // Without targets the system judges by the fixed Difficulty, and leaves
   // `success` undefined when there is nothing to judge by.
-  const hits = result && rollTargets.length ? hitTargets(result.evaluated, rollTargets) : targets;
+  const hits = result && rollTargets.length ? rollTargets.filter(token => result.evaluated.isHit(token)) : targets;
   const succeeded = !result || (rollTargets.length ? hits.length > 0 : result.roll.success !== false);
   // The evaluated DualityRoll: `withFear` is false on a critical, which counts
   // as a success with Hope.
@@ -178,19 +186,6 @@ export async function useShipAction(ship, item, index, event) {
   }
 
   if (action.damage && succeeded) await rollShipDamage(item, action, event, hits);
-}
-
-/**
- * The targets a roll hits. The outcome on the config's `roll` can't be used
- * against targets: `D20Roll.build` in Daggerheart 2.14 looks for `difficulty`
- * and `evasion` on the Token instead of its actor, so `success` is false unless
- * the roll is critical.
- * @param {Roll} roll - the evaluated crew roll
- * @param {Token[]} targets
- * @returns {Token[]}
- */
-function hitTargets(roll, targets) {
-  return targets.filter(({ actor }) => roll.isCritical || roll.total >= (actor.system.difficulty || actor.system.evasion));
 }
 
 /**
